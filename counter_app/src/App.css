@@ -1,0 +1,226 @@
+.App {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.conatiner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 50px 40px;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  max-width: 500px;
+  width: 90%;
+  animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.total_amount_card {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  border-radius: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, rgba(253, 230, 90, 1), rgba(204, 254, 87, 1)) !important;
+  box-shadow: 0 15px 35px rgba(253, 230, 90, 0.4);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.total_amount_card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 45px rgba(253, 230, 90, 0.5);
+}
+
+.total_amount_card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+  animation: movePattern 20s linear infinite;
+}
+
+@keyframes movePattern {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(20px, 20px);
+  }
+}
+
+.card_text {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.total_amount_heading {
+  font-size: 120px;
+  font-weight: bolder;
+  color: #333;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  margin: 0;
+  line-height: 1;
+  font-family: 'Trebuchet MS', sans-serif;
+}
+
+.right {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  z-index: 2;
+}
+
+.right svg {
+  width: 25px;
+  height: 25px;
+  fill: #333;
+  cursor: pointer;
+  transition: transform 0.3s ease, filter 0.3s ease;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.right svg:hover {
+  transform: rotate(180deg) scale(1.1);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+}
+
+form {
+  width: 100%;
+}
+
+.button_collection {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.button_collection .MuiStack-root {
+  width: 100%;
+  justify-content: space-evenly;
+}
+
+.btn_one,
+.btn_two {
+  flex: 1;
+  max-width: 150px;
+  height: 60px;
+  font-size: 32px !important;
+  font-weight: 700 !important;
+  border-radius: 15px !important;
+  transition: all 0.3s ease !important;
+  text-transform: none !important;
+  letter-spacing: 2px !important;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2) !important;
+}
+
+.btn_one {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+}
+
+.btn_one:hover {
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%) !important;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(102, 126, 234, 0.4) !important;
+}
+
+.btn_one:active {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 15px rgba(102, 126, 234, 0.3) !important;
+}
+
+.btn_two {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%) !important;
+}
+
+.btn_two:hover {
+  background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%) !important;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(245, 87, 108, 0.4) !important;
+}
+
+.btn_two:active {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 15px rgba(245, 87, 108, 0.3) !important;
+}
+
+.btn_one .MuiButton-startIcon,
+.btn_one .MuiButton-endIcon,
+.btn_two .MuiButton-startIcon,
+.btn_two .MuiButton-endIcon {
+  margin: 0 !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .conatiner {
+    padding: 40px 25px;
+    gap: 25px;
+  }
+
+  .total_amount_heading {
+    font-size: 80px;
+  }
+
+  .btn_one,
+  .btn_two {
+    max-width: 120px;
+    height: 55px;
+    font-size: 28px !important;
+  }
+
+  .total_amount_card {
+    height: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .conatiner {
+    padding: 30px 20px;
+    gap: 20px;
+  }
+
+  .total_amount_heading {
+    font-size: 60px;
+  }
+
+  .btn_one,
+  .btn_two {
+    max-width: 100px;
+    height: 50px;
+    font-size: 24px !important;
+  }
+
+  .total_amount_card {
+    height: 160px;
+  }
+
+  .right svg {
+    width: 35px;
+    height: 35px;
+  }
+}
